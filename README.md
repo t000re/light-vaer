@@ -12,9 +12,9 @@ Vær (Norwegian for *weather*) is a simple tool for checking for the weather the
 
 ## What's in it
 
-- **Today**: temperature, wind and a dotted chart of precipitation for the next 90 minutes (and beyond if you scroll the wheel)
+- **Today**: temperature, wind and a dotted chart of precipitation for the next 90 minutes (and beyond if you scroll the wheel). Tap the weather icon to get a rain or snow effect (if there is rain or snow).
 - **Week**: seven days at a glance. Tap a day to see it hour by hour.
-- **Map**: the rain radar around you. Double-tap to switch between three ways of drawing the rain/snow, from coarse dots to a fine halftone.
+- **Map**: the rain radar around you. Tap to auto-play the animation or use to scroll wheel to play. Double-tap to switch between three modes, from coarse dots 1 fps to a fine halftone playing at 14 fps.
 - **Places**: tap the name at the top to search for a place anywhere in the world (typos are fine), or let the phone find where you are.
 
 Forecasts work most places. The radar covers the Nordic countries, most of Europe and the United States.
