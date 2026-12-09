@@ -1,10 +1,14 @@
 [tool]
-id = "com.example.mytool"
-label = "Light SDK Tool"
-versionCode = 1
-versionName = "1.0.0"
-permissions = ["android.permission.INTERNET"]
+id = "io.github.t000re.vaer"
+label = "Vær"
+versionCode = 34
+versionName = "0.1.33"
+permissions = [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_FINE_LOCATION",
+]
 capabilities = []
-# for the LightOS emulator, use the line below and build with -DlightSdk.allowAltServerPackage=true
-# serverPackage = "com.thelightphone.sdk.emulator"
+orientation = "portrait"
+# For the LightOS emulator, use serverPackage = "com.thelightphone.sdk.emulator" and build with
+# -DlightSdk.allowAltServerPackage=true. Light's build server needs "com.lightos".
 serverPackage = "com.lightos"

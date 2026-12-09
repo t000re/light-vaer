@@ -24,6 +24,8 @@ plugins {
 }
 
 android {
+    // Android stubs (android.util.Log) return defaults in JVM unit tests instead of throwing.
+    testOptions { unitTests.isReturnDefaultValues = true }
     compileSdk = rootProject.ext["compileSdk"] as Int
 
     signingConfigs {

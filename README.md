@@ -1,42 +1,51 @@
 # Vær
 
-A small weather tool for the [Light Phone III](https://www.thelightphone.com): black and white, type first, with dither as the only graphic element.
+Weather for the Light Phone III, drawn in dots.
 
 <p>
-  <img src="yr/docs/today.png" width="270" alt="Today: 4° in Bergen, feels like −1°, wind 5 m/s, no rain, and the 90-minute rain chart">
-  <img src="yr/docs/week.png" width="270" alt="Week: seven days with an icon, wind and temperature">
-  <img src="yr/docs/map.png" width="270" alt="Map: rain radar around Bergen, with a tiny time line between Week and Today">
+  <img src="tool/docs/today.png" width="270" alt="Today in Vesterålen: 4°, feels like −2°, wind 9 m/s, 0.3 mm of rain, and a dotted rain chart for the next 90 minutes">
+  <img src="tool/docs/week.png" width="270" alt="The week in Vesterålen: seven days, each with a small dotted icon, the wind and the temperature">
+  <img src="tool/docs/map.png" width="270" alt="The rain radar around Vesterålen: showers as clusters of dots over a dotted coastline">
 </p>
 
-- **Today**: temperature, feels like, wind, rain and a 90-minute rain chart from radar. Scroll it with the wheel or a finger; double-tap it for 5-minute steps.
-- **Week**: seven days. Tap a day for its hours.
-- **Map**: the rain radar from 90 minutes back to 90 minutes ahead. Tap to play, drag sideways or turn the wheel to move in time, double-tap for Classic, Smooth or Hi-fi.
-- **Location**: tap the place name. Search worldwide (it copes with typos), use GPS, pick a recent place, and change the settings (°C/°F, falling rain and snow, chart steps, map mode).
+Vær (Norwegian for *weather*) tells you what you need and then gets out of the way: how warm it is, whether it's going to rain, and what the week looks like. Everything is black and white. The only pictures are made of dots — the clouds, the sun, the rain coming down, the coastline on the map — in the same dithered style as an old newspaper photo or a pixel screen.
 
-Works worldwide. Radar for the map and the rain chart covers the Nordic countries, most of Europe and the contiguous US.
+## The scroll wheel
 
-## Data
+Vær is made for the Light Phone's wheel.
 
-- Forecasts: [MET Norway](https://api.met.no) Locationforecast and Nowcast (CC BY 4.0)
-- Radar: MET Norway (Nordic), [EUMETNET OPERA](https://www.eumetnet.eu/opera) (Europe, CC BY 4.0), NOAA NEXRAD via the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu) (US)
-- Place search: [Open-Meteo](https://open-meteo.com) geocoding (GeoNames, CC BY 4.0) and [Kartverket](https://www.kartverket.no) stedsnavn (Norway)
-- Place names for GPS: Kartverket, and [OpenStreetMap Nominatim](https://nominatim.org) outside Norway
-- Map: [Natural Earth](https://www.naturalearthdata.com) 1:10m (public domain) and GeoNames towns
+- On **Today**, turn it to slide the rain chart along: see when the shower arrives, or when it's over.
+- On the **Map**, turn it to move the rain radar back and forth in time, from an hour and a half ago to an hour and a half ahead. Watch the rain come in over the coast.
 
-## Building
+You can also drag with a finger, and tap the map to play the rain as a little film.
 
-The tool lives in [`yr/`](yr) (the code's old working name), and its [README](yr/README.md) explains how everything works. It is built on the [Light SDK](https://github.com/lightphone/light-sdk); this repository is a copy of the SDK with the tool added. The SDK's own README is in [LIGHT-SDK.md](LIGHT-SDK.md).
+## What's in it
 
-Emulator (the LightOS emulator, see LIGHT-SDK.md):
+- **Today**: the temperature, how it feels, the wind, the rain, and a dotted chart of rain for the next 90 minutes.
+- **Week**: seven days at a glance. Tap a day to see it hour by hour.
+- **Map**: the rain radar around you. Double-tap to switch between three ways of drawing the rain, from coarse dots to a fine halftone.
+- **Places**: tap the name at the top to search for a place anywhere in the world (typos are fine), or let the phone find where you are.
+
+Forecasts work everywhere. The radar covers the Nordic countries, most of Europe and the United States.
+
+## Privacy
+
+No account, no tracking, no ads. Your position goes to the weather services to get the forecast and to name the place; what you search for goes to the place search. Nothing else leaves the phone.
+
+## Thanks
+
+Weather and Nordic radar from [MET Norway](https://api.met.no), European radar from [EUMETNET OPERA](https://www.eumetnet.eu/opera), US radar from NOAA via the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu), place search from [Open-Meteo](https://open-meteo.com) and [Kartverket](https://www.kartverket.no), place names from [OpenStreetMap](https://www.openstreetmap.org), and the map from [Natural Earth](https://www.naturalearthdata.com) and [GeoNames](https://www.geonames.org).
+
+## For developers
+
+Vær lives in [`tool/`](tool), built on the [Light SDK](https://github.com/lightphone/light-sdk) (the SDK's own README is in [LIGHT-SDK.md](LIGHT-SDK.md)). [`tool/README.md`](tool/README.md) explains how it works.
+
+For the LightOS emulator, set `serverPackage = "com.thelightphone.sdk.emulator"` in [`tool/lighttool.toml`](tool/lighttool.toml), then:
 
 ```bash
-./gradlew :yr:installDebug -DlightSdk.allowAltServerPackage=true
+./gradlew :tool:installDebug -DlightSdk.allowAltServerPackage=true
 ```
 
-Tests: `./gradlew :yr:testDebugUnitTest`
-
-For a real Light Phone III, set `serverPackage = "com.lightos"` in [`yr/lighttool.toml`](yr/lighttool.toml).
-
-## License
+Tests: `./gradlew :tool:testDebugUnitTest`
 
 The Light SDK is © The Light Phone, MIT licensed ([LICENSE](LICENSE)).

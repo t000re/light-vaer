@@ -179,6 +179,19 @@ class PlaceScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, Place
                     SettingRow("Chart scrolling", if (snapshot.fineScroll) "Hi-fi, 5 min" else "Classic, 15 min", "double-tap the chart", viewModel::toggleFineScroll)
                     SettingRow("Map", MapMode.of(snapshot.mapMode).label, "double-tap the map", viewModel::nextMapMode)
 
+                    // What leaves the phone, as Light's tool guidelines ask; Vær keeps nothing else.
+                    Spacer(Modifier.height(60.dpx()))
+                    LightText(text = "PRIVACY", variant = LightTextVariant.Detail, lighten = true)
+                    Spacer(Modifier.height(16.dpx()))
+                    LightText(
+                        text = "Your position goes to MET Norway for the weather, and to Kartverket " +
+                            "or OpenStreetMap to name the place. What you search for goes to Open-Meteo " +
+                            "and Kartverket. The radar map fetches the area around you. " +
+                            "Nothing else leaves the phone: no account, no tracking, no ads.",
+                        variant = LightTextVariant.Superfine,
+                        lighten = true,
+                    )
+
                     // Credits required by the data licences (CC BY 4.0, ODbL), kept off the main screens.
                     Spacer(Modifier.height(60.dpx()))
                     LightText(
@@ -312,7 +325,7 @@ class TextEditorScreen(
                 submitLabel = "Search",
                 submitIcon = LightIcons.SEARCH,
                 singleLine = true,
-                initialCaps = true,
+                autoCapitalize = true,
                 modifier = Modifier.background(LightThemeTokens.colors.background),
             )
         }

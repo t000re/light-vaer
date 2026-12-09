@@ -175,11 +175,11 @@ class MetApi(private val client: HttpClient = defaultClient()) {
 
     companion object {
         /**
-         * MET requires a User-Agent with the app name and a way to contact its maker.
-         * TODO before shipping: set [CONTACT] to the tool's public repo URL or an e-mail address.
+         * MET (and Nominatim) want a User-Agent with the app's name and a way to contact its
+         * maker: the public repo, where issues can be filed. No e-mail address in the app.
          */
-        const val CONTACT = "contact not set"
-        const val USER_AGENT = "io.github.t000re.vaer/0.1.0 ($CONTACT)"
+        const val CONTACT = "https://github.com/t000re/light-vaer"
+        const val USER_AGENT = "io.github.t000re.vaer ($CONTACT)"
 
         private const val MET = "https://api.met.no/weatherapi"
         private const val KOMMUNEINFO = "https://api.kartverket.no/kommuneinfo/v1/punkt"

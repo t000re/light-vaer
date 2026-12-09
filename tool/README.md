@@ -1,6 +1,6 @@
 # Vær for Light Phone III (v0.1)
 
-The working name is **Vær** (`label` in `lighttool.toml`); the code still says `yr`.
+The tool is called **Vær** (`label` in `lighttool.toml`). Until 0.1.32 the code was a module called `yr`.
 
 A very simple weather tool for Light Phone III. It has three screens: **Today**, **Week** and **Map** (the radar). There is also a **Location** menu, opened by tapping the place name at the top. Everything is black and white and type first, and dither is the only graphic element. It is built from `SPEC.md` v0.1 and the Figma screens.
 
@@ -162,7 +162,7 @@ The SDK's text styles match the Figma sizes exactly (Title 237.67 px and so on),
     2. Run:
 
        ```bash
-       python3 -I yr/tools/make_land.py <that folder> yr/src/main/assets/land.bin
+       python3 -I tool/tools/make_land.py <that folder> tool/src/main/assets/land.bin
        ```
 
 - Data is only fetched while the tool is open.
@@ -179,7 +179,7 @@ The SDK's text styles match the Figma sizes exactly (Title 237.67 px and so on),
 Same setup as `tool/` (see `tool/README.md`). Emulator:
 
 ```bash
-./gradlew :yr:installDebug -DlightSdk.allowAltServerPackage=true && adb shell am start -n io.github.t000re.vaer/com.thelightphone.sdk.LightActivity
+./gradlew :tool:installDebug -DlightSdk.allowAltServerPackage=true && adb shell am start -n io.github.t000re.vaer/com.thelightphone.sdk.LightActivity
 ```
 
 Fake GPS:
@@ -188,6 +188,6 @@ Fake GPS:
 adb forward tcp:8090 tcp:8090 && curl -X POST "http://localhost:8090/location/current?latitude=58.9690&longitude=5.7310&accuracyMeters=5"
 ```
 
-Tests: `./gradlew :yr:testDebugUnitTest`
+Tests: `./gradlew :tool:testDebugUnitTest`
 
-The Light builder builds the `:tool` module of the tool's own repo. When the tool moves into its own repo, the contents of `yr/` become `tool/` there. On a real LP3, change `serverPackage` to `com.lightos`.
+Light's build server builds the `:tool` module from a public commit, against a pinned SDK, and needs `serverPackage = "com.lightos"` (as committed). For the emulator, change it to `com.thelightphone.sdk.emulator` locally and build with `-DlightSdk.allowAltServerPackage=true`; change it back before committing.
