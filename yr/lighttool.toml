@@ -1,0 +1,14 @@
+[tool]
+id = "no.okse.yrlight"
+label = "Vær"
+versionCode = 32
+versionName = "0.1.31"
+permissions = [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_FINE_LOCATION",
+]
+capabilities = []
+orientation = "portrait"
+# for the LightOS emulator, use the line below and build with -DlightSdk.allowAltServerPackage=true
+# on a real LP3, use serverPackage = "com.lightos"
+serverPackage = "com.thelightphone.sdk.emulator"

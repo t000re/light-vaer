@@ -25,6 +25,7 @@ include(":sdk:shared")
 include(":sdk:ui")
 include(":sdk:client")
 include(":tool")
+include(":yr")
 
 // The tool builder passes -DlightSdk.toolOnly=true to configure only what
 // :tool needs.
