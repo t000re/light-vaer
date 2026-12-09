@@ -172,14 +172,14 @@ The SDK's text styles match the Figma sizes exactly (Title 237.67 px and so on),
 - **`MetApi.CONTACT`** must be set to a real contact (repo URL or e-mail) before the tool is shared. MET and Nominatim both require this in the User-Agent.
 - **90-minute chart outside Europe and the US**: still "No radar coverage here". Open-Meteo's `minutely_15` (a model, global) or the hourly forecast could fill it.
 - Today and Map fetch OPERA and NEXRAD scans separately, so opening Map reads the newest scan again.
-- **Name**: "Vær" is a working name. MET's terms do not allow "Yr" in the name of third-party services. The package id `no.okse.yrlight` is still the old one.
+- **Name**: "Vær" is a working name. MET's terms do not allow "Yr" in the name of third-party services. The tool id is `io.github.t000re.vaer`.
 
 ## Running
 
 Same setup as `tool/` (see `tool/README.md`). Emulator:
 
 ```bash
-./gradlew :yr:installDebug -DlightSdk.allowAltServerPackage=true && adb shell am start -n no.okse.yrlight/com.thelightphone.sdk.LightActivity
+./gradlew :yr:installDebug -DlightSdk.allowAltServerPackage=true && adb shell am start -n io.github.t000re.vaer/com.thelightphone.sdk.LightActivity
 ```
 
 Fake GPS:

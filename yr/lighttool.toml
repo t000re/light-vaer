@@ -1,8 +1,8 @@
 [tool]
-id = "no.okse.yrlight"
+id = "io.github.t000re.vaer"
 label = "Vær"
-versionCode = 32
-versionName = "0.1.31"
+versionCode = 33
+versionName = "0.1.32"
 permissions = [
     "android.permission.INTERNET",
     "android.permission.ACCESS_FINE_LOCATION",
