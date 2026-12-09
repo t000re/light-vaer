@@ -152,6 +152,8 @@ class WeatherMathTest {
         // Narvik: the forecast hour says light sleet, the radar shows nothing in the 90 minutes.
         assertEquals(Illustration.CLOUDY, WeatherMath.todayIllustration("lightsleet", 0.02, 1.8))
         assertEquals(Illustration.PARTLY_CLOUDY, WeatherMath.todayIllustration("lightrainshowers_day", 0.0, 8.0))
+        assertEquals(Illustration.PARTLY_CLOUDY_NIGHT, WeatherMath.todayIllustration("rainshowers_night", 0.0, 8.0))
+        assertEquals(Illustration.PARTLY_CLOUDY_TWILIGHT, WeatherMath.todayIllustration("snowshowers_polartwilight", 0.0, -3.0))
         assertEquals(Illustration.SLEET, WeatherMath.todayIllustration("lightsleet", 0.3, 1.8))
         // A dry symbol with rain on the radar: by temperature, heavy from 5 mm.
         assertEquals(Illustration.SNOW, WeatherMath.todayIllustration("cloudy", 0.4, -1.0))
@@ -198,8 +200,11 @@ class WeatherMathTest {
     @Test
     fun `symbol codes map to illustrations`() {
         assertEquals(Illustration.CLEAR, WeatherMath.illustration("clearsky_day"))
-        assertEquals(Illustration.CLEAR, WeatherMath.illustration("fair_night"))
-        assertEquals(Illustration.PARTLY_CLOUDY, WeatherMath.illustration("partlycloudy_polartwilight"))
+        assertEquals(Illustration.CLEAR_NIGHT, WeatherMath.illustration("fair_night"))
+        assertEquals(Illustration.PARTLY_CLOUDY_TWILIGHT, WeatherMath.illustration("partlycloudy_polartwilight"))
+        assertEquals(Illustration.CLEAR_TWILIGHT, WeatherMath.illustration("clearsky_polartwilight"))
+        assertEquals(Illustration.PARTLY_CLOUDY_NIGHT, WeatherMath.illustration("partlycloudy_night"))
+        assertEquals(Illustration.CLEAR, WeatherMath.illustration("clearsky_day"))
         assertEquals(Illustration.CLOUDY, WeatherMath.illustration("cloudy"))
         assertEquals(Illustration.FOG, WeatherMath.illustration("fog"))
         assertEquals(Illustration.HEAVY_RAIN, WeatherMath.illustration("heavyrainshowers_day"))

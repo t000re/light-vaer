@@ -73,6 +73,19 @@ object IllustrationArt {
                 shapes.sleet(frame = f)
             }
             Illustration.FOG -> shapes.fog(drift = kotlin.math.round(swing).toInt())
+            Illustration.CLEAR_NIGHT -> {
+                shapes.moon(cx = 30f, cy = 22f, r = 12f)
+                shapes.stars(frame = f)
+            }
+            Illustration.PARTLY_CLOUDY_NIGHT -> {
+                shapes.cloud(cx = 26f + 0.6f * swing, cy = 28f, w = 34f, density = 0.7f)
+                shapes.moon(cx = 39f, cy = 14f, r = 8.5f, biteLeft = true)
+            }
+            Illustration.CLEAR_TWILIGHT -> shapes.horizonSun(cx = 30f, horizon = 28f, r = 12f, line = 29, left = 6, right = 54)
+            Illustration.PARTLY_CLOUDY_TWILIGHT -> {
+                shapes.cloud(cx = 26f + 0.6f * swing, cy = 28f, w = 34f, density = 0.7f)
+                shapes.horizonSun(cx = 41f, horizon = 18f, r = 8f, line = 19, left = 30, right = 56)
+            }
         }
         return shapes.mask
     }
@@ -118,6 +131,32 @@ object IllustrationArt {
                 val reach = 1.8f + 0.14f * breath * (if (k % 2 == 0) 1f else -1f)
                 stroke(cx + c * r * 1.4f, cy + s * r * 1.4f, cx + c * r * reach, cy + s * r * reach)
             }
+        }
+
+        /**
+         * A crescent: a disc with a slightly smaller one taken out of its upper right, or its
+         * upper left when [biteLeft] (so the thick side faces away from a cloud on the left).
+         */
+        fun moon(cx: Float, cy: Float, r: Float, biteLeft: Boolean = false) {
+            val bx = cx + r * (if (biteLeft) -0.5f else 0.5f)
+            val by = cy - r * 0.35f
+            fill { x, y -> if (hypot(x - cx, y - cy) <= r && hypot(x - bx, y - by) > r * 0.8f) 0.78f else 0f }
+        }
+
+        /** Five single-dot stars around the moon; each blinks out for a couple of frames in turn. */
+        fun stars(frame: Int) {
+            listOf(8 to 9, 50 to 6, 53 to 27, 11 to 34, 46 to 39).forEachIndexed { i, (col, row) ->
+                if ((frame + i * 5) % FRAMES >= 2 && !covered[col, row]) mask[col, row] = true
+            }
+        }
+
+        /**
+         * The sun just at the horizon: the top of a disc centred on [horizon], resting on a line
+         * of dots in row [line] from [left] to [right]. No rays: the sun isn't up.
+         */
+        fun horizonSun(cx: Float, horizon: Float, r: Float, line: Int, left: Int, right: Int) {
+            for (col in left..right) if (!covered[col, line]) mask[col, line] = true
+            fill { x, y -> if (y < horizon && hypot(x - cx, y - horizon) <= r) 0.78f else 0f }
         }
 
         /** Three overlapping discs on a flat, rounded base. Denser towards the bottom. */

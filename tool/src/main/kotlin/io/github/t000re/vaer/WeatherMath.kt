@@ -69,6 +69,12 @@ data class ChartScroll(val steps: Int = 0) {
 enum class Illustration(val asset: String) {
     CLEAR("clear"), PARTLY_CLOUDY("partlycloudy"), CLOUDY("cloudy"), RAIN("rain"), HEAVY_RAIN("heavyrain"),
     SNOW("snow"), FOG("fog"), SLEET("sleet"), THUNDER("thunder"),
+
+    /** Clear and partly cloudy at night: a crescent moon instead of the sun. */
+    CLEAR_NIGHT("clear-night"), PARTLY_CLOUDY_NIGHT("partlycloudy-night"),
+
+    /** In polar twilight (polar night's midday): the sun just below the horizon, half a disc on a line. */
+    CLEAR_TWILIGHT("clear-twilight"), PARTLY_CLOUDY_TWILIGHT("partlycloudy-twilight"),
 }
 
 /** Pure functions from MET data to what the screens show. Everything here is unit tested. */
@@ -238,14 +244,19 @@ object WeatherMath {
         return 13.12 + 0.6215 * temperature - 11.37 * v + 0.3965 * temperature * v
     }
 
-    /** MET `symbol_code` → illustration. Null when there is no symbol. */
+    /**
+     * MET `symbol_code` → illustration. Null when there is no symbol. Clear sky, fair and partly
+     * cloudy keep MET's `_night` (a moon) and `_polartwilight` (the sun on the horizon); for
+     * the rest the time of day doesn't change the picture.
+     */
     fun illustration(symbolCode: String?): Illustration? {
-        val code = symbolCode
-            ?.substringBefore("_day")
-            ?.substringBefore("_night")
-            ?.substringBefore("_polartwilight")
-            ?.lowercase()
-            ?: return null
+        val lower = symbolCode?.lowercase() ?: return null
+        val code = lower
+            .substringBefore("_day")
+            .substringBefore("_night")
+            .substringBefore("_polartwilight")
+        val night = lower.endsWith("_night")
+        val twilight = lower.endsWith("_polartwilight")
         return when {
             code.endsWith("thunder") -> Illustration.THUNDER
             "sleet" in code -> Illustration.SLEET
@@ -253,9 +264,17 @@ object WeatherMath {
             code.startsWith("heavyrain") -> Illustration.HEAVY_RAIN
             "rain" in code || code.endsWith("showers") -> Illustration.RAIN
             "fog" in code -> Illustration.FOG
-            "partlycloudy" in code -> Illustration.PARTLY_CLOUDY
+            "partlycloudy" in code -> when {
+                night -> Illustration.PARTLY_CLOUDY_NIGHT
+                twilight -> Illustration.PARTLY_CLOUDY_TWILIGHT
+                else -> Illustration.PARTLY_CLOUDY
+            }
             "cloudy" in code -> Illustration.CLOUDY
-            "clearsky" in code || "fair" in code -> Illustration.CLEAR
+            "clearsky" in code || "fair" in code -> when {
+                night -> Illustration.CLEAR_NIGHT
+                twilight -> Illustration.CLEAR_TWILIGHT
+                else -> Illustration.CLEAR
+            }
             else -> null
         }
     }
@@ -271,7 +290,8 @@ object WeatherMath {
         val kind = illustration(symbol)
         val wet = rain >= Format.MIN_PRECIPITATION
         return when {
-            kind in WET && !wet -> if ("showers" in symbol.orEmpty()) Illustration.PARTLY_CLOUDY else Illustration.CLOUDY
+            // Dry showers: the sky between them, at the symbol's time of day ("rainshowers_night" → moon and cloud).
+            kind in WET && !wet -> if ("showers" in symbol.orEmpty()) illustration("partlycloudy_" + symbol.orEmpty().substringAfterLast('_')) else Illustration.CLOUDY
             kind !in WET && wet -> when {
                 temperatureCelsius != null && temperatureCelsius <= 0.0 -> Illustration.SNOW
                 temperatureCelsius != null && temperatureCelsius < 2.0 -> Illustration.SLEET

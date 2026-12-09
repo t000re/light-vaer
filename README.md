@@ -8,7 +8,7 @@ Weather for the Light Phone III, drawn in dots.
   <img src="tool/docs/map.png" width="270" alt="The rain radar around Vesterålen: showers as clusters of dots over a dotted coastline">
 </p>
 
-Vær (Norwegian for *weather*) tells you what you need and then gets out of the way: how warm it is, whether it's going to rain, and what the week looks like. Everything is black and white. The only pictures are made of dots — the clouds, the sun, the rain coming down, the coastline on the map — in the same dithered style as an old newspaper photo or a pixel screen.
+Vær (Norwegian for *weather*) tells you what you need and then gets out of the way: how warm it is, whether it's going to rain, and what the week looks like. Everything is black and white. The only pictures are made of dots — the clouds, the sun (or the moon at night, or half a sun on the horizon in polar night), the rain coming down, the coastline on the map — in the same dithered style as an old newspaper photo or a pixel screen.
 
 ## The scroll wheel
 

@@ -62,6 +62,20 @@ object WeekIcons {
                 s.flake(10, 11)
             }
             Illustration.FOG -> s.fog()
+            Illustration.CLEAR_NIGHT -> {
+                s.moon(cx = 9f, cy = 6.5f, r = 4.6f)
+                s.star(3, 9)
+                s.star(15, 2)
+            }
+            Illustration.PARTLY_CLOUDY_NIGHT -> {
+                s.shape(CLOUD, x = 1, y = 5, density = 0.5f)
+                s.moon(cx = 13f, cy = 4f, r = 3.8f, biteLeft = true)
+            }
+            Illustration.CLEAR_TWILIGHT -> s.horizonSun(cx = 9f, horizon = 9f, r = 4.2f, line = 10, left = 2, right = 15)
+            Illustration.PARTLY_CLOUDY_TWILIGHT -> {
+                s.shape(CLOUD, x = 1, y = 5, density = 0.5f)
+                s.horizonSun(cx = 13.5f, horizon = 5f, r = 3f, line = 6, left = 9, right = 17)
+            }
         }
         return s.mask
     }
@@ -124,6 +138,32 @@ object WeekIcons {
                 val a = k * PI.toFloat() / 4f
                 dot(floor(cx + cos(a) * rays), floor(cy + sin(a) * rays))
             }
+        }
+
+        /**
+         * A crescent: a disc with a slightly smaller one taken out of its upper right, or its
+         * upper left when [biteLeft] (so the thick side faces away from a cloud on the left).
+         */
+        fun moon(cx: Float, cy: Float, r: Float, biteLeft: Boolean = false) {
+            val bx = cx + r * (if (biteLeft) -0.5f else 0.5f)
+            val by = cy - r * 0.35f
+            fill({ c, row ->
+                val x = c + 0.5f
+                val y = row + 0.5f
+                hypot(x - cx, y - cy) <= r && hypot(x - bx, y - by) > r * 0.8f
+            }, 0.5f)
+        }
+
+        /** A single dot. */
+        fun star(col: Int, row: Int) = dot(col, row)
+
+        /**
+         * The sun just at the horizon: the top of a disc centred on [horizon], resting on a line
+         * of dots in row [line] from [left] to [right]. No rays: the sun isn't up.
+         */
+        fun horizonSun(cx: Float, horizon: Float, r: Float, line: Int, left: Int, right: Int) {
+            for (c in left..right) dot(c, line)
+            fill({ c, row -> row + 0.5f < horizon && hypot(c + 0.5f - cx, row + 0.5f - horizon) <= r }, 0.5f)
         }
 
         /** Solid streaks slanting down to the left, a cell across for every two down. */
